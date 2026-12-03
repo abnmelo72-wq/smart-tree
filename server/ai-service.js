@@ -1,13 +1,12 @@
-const { Configuration, OpenAIApi } = require('openai');
+const { OpenAI } = require('openai');
 
-const config = new Configuration({
+const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
-const openai = new OpenAIApi(config);
 
 module.exports = {
   analyzeCode: async (content) => {
-    const response = await openai.createChatCompletion({
+    const response = await openai.chat.completions.create({
       model: 'gpt-4',
       messages: [
         {
@@ -20,6 +19,6 @@ module.exports = {
         }
       ]
     });
-    return response.data.choices[0].message.content;
+    return response.choices[0].message.content;
   }
 };
